@@ -44,8 +44,9 @@ export function HomeClient() {
       <div>
         <h1>Fill in the verse</h1>
         <p className="lede">
-          Fifty random verses. The song title is the only clue. Type the missing
-          words in order. Capital letters and punctuation do not count.
+          Fifty random verses from the current study set. The song title is the
+          only clue. Type the missing words in order. Capital letters and
+          punctuation do not count.
         </p>
       </div>
       <div className="levels">

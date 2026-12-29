@@ -18,6 +18,19 @@ export const DIFFICULTY_BLANK_RATES: Record<Difficulty, number> = {
   hard: 0.8,
 };
 
+export const STUDY_SONG_TITLES = [
+  "Clap Back",
+  "Pete Davidson",
+  "Start a Fire",
+  "All Alone and Tired",
+  "I Always Have to Win",
+  "Roanoke",
+  "Golden Retriever",
+  "Humdrum 1",
+  "Ballenciaga",
+  "Dreamcatcher",
+] as const;
+
 export const MISS_WEIGHT_MULTIPLIER = 3;
 export const LOG_MAX_BYTES = 1024 * 1024;
 export const LOG_BACKUP_COUNT = 3;

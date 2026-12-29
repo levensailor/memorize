@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildVerseWindows, isSkippableLine, sungLines } from "./lyrics";
+import { buildVerseWindows, isSkippableLine, isStudySongTitle, sungLines } from "./lyrics";
 
 const sampleLyrics = `
 I didn't find out
@@ -44,5 +44,13 @@ describe("lyric parsing", () => {
     expect(windows.every((window) => window.lines.length >= 3 && window.lines.length <= 5)).toBe(
       true,
     );
+  });
+
+  it("keeps only the configured study songs", () => {
+    expect(isStudySongTitle("Clap Back")).toBe(true);
+    expect(isStudySongTitle("humdrum")).toBe(true);
+    expect(isStudySongTitle("Humdrum 1")).toBe(true);
+    expect(isStudySongTitle("Game of Pricks")).toBe(false);
+    expect(isStudySongTitle("Horse Shoes")).toBe(false);
   });
 });

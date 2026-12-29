@@ -3,6 +3,7 @@ import {
   MAX_VERSE_LINES,
   MIN_VERSE_LINES,
   MIN_VERSE_WORDS,
+  STUDY_SONG_TITLES,
 } from "./config";
 import { logger } from "./logger";
 import { isContentWord, tokenizeWords } from "./score";
@@ -35,10 +36,33 @@ export async function fetchLyricsFeed(
   }
 
   const songs = payload.songs.filter(
-    (song) => song && song.id && song.title && !song.hidden,
+    (song) => song && song.id && song.title && !song.hidden && isStudySongTitle(song.title),
   );
+
+  if (songs.length === 0) {
+    logger.error("fetchLyricsFeed found no study songs");
+    throw new Error("None of the study songs were found in the lyrics feed");
+  }
+
   logger.info("fetchLyricsFeed complete", { songCount: songs.length });
   return songs;
+}
+
+export function normalizeSongTitle(title: string): string {
+  return title.trim().toLowerCase().replace(/\s+/g, " ");
+}
+
+export function isStudySongTitle(title: string): boolean {
+  const normalized = normalizeSongTitle(title);
+
+  return STUDY_SONG_TITLES.some((allowed) => {
+    const allowedNormalized = normalizeSongTitle(allowed);
+    return (
+      normalized === allowedNormalized ||
+      allowedNormalized.startsWith(`${normalized} `) ||
+      normalized.startsWith(`${allowedNormalized} `)
+    );
+  });
 }
 
 export function stripMarkup(line: string): string {

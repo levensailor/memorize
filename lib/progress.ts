@@ -1,6 +1,6 @@
 import { SESSION_VERSE_COUNT, type Difficulty } from "./config";
 import { ensureSchema, getSql } from "./db";
-import { buildCatalog, fetchLyricsFeed } from "./lyrics";
+import { buildCatalog, fetchLyricsFeed, isStudySongTitle } from "./lyrics";
 import { logger } from "./logger";
 import { scoreBlanks } from "./score";
 import { buildSessionPrompts } from "./session";
@@ -215,7 +215,7 @@ export async function getProgress(): Promise<ProgressPayload> {
     from song_stats
     where attempts > 0
     order by (misses::float / attempts) desc, misses desc, title asc
-    limit 8
+    limit 30
   `) as StatsRow[];
 
   return {
@@ -227,7 +227,10 @@ export async function getProgress(): Promise<ProgressPayload> {
       correctCount: row.correct_count,
       totalCount: row.total_count,
     })),
-    weakestSongs: weakest.map(statsRowToRecord),
+    weakestSongs: weakest
+      .map(statsRowToRecord)
+      .filter((song) => isStudySongTitle(song.title))
+      .slice(0, 8),
   };
 }
 

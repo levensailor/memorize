@@ -7,6 +7,7 @@ Author: Jeff Levensailor
 ## What it does
 
 - Loads songs from `https://crutch-ios.vercel.app/api/public/lyrics`.
+- Studies only this set: Clap Back, Pete Davidson, Start a Fire, All Alone and Tired, I Always Have to Win, Roanoke, Golden Retriever, Humdrum 1, Ballenciaga, and Dreamcatcher.
 - Picks random 3-5 line verses. The song title is the only clue.
 - Blanks fewer words on easy and most words on hard.
 - Asks you to type only the missing words, in order.
@@ -23,7 +24,7 @@ Author: Jeff Levensailor
 
 ## Public assets
 
-- Study app: the Vercel production URL after deploy.
+- Study app: [https://memorize-dusky.vercel.app](https://memorize-dusky.vercel.app)
 - Lyrics source: [https://crutch-ios.vercel.app](https://crutch-ios.vercel.app)
 - Login instructions: none. Anyone with the study URL can start a session. Progress is shared for this app.
 
